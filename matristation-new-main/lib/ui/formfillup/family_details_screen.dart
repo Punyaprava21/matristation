@@ -1,0 +1,223 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:matri_station/widget/custom_dropdown.dart';
+import '../../controller/registration_controller.dart';
+import '../../widget/custom_app_bar_other_page.dart';
+import '../../widget/custom_text_field.dart';
+import 'lifestyle_personal_habits_screen.dart';
+
+class FamilyDetailsScreen extends StatelessWidget {
+  final RegistrationController controller = Get.find();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: const CustomAppBarWidget(title: 'Family Details'),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CustomTextField(
+              label: "Father's Name *",
+              controller: controller.fatherNameController,
+            ),
+            const SizedBox(height: 16),
+            CustomDropdown<String>(
+              label: 'Fathers Occupation',
+              selectedValue: controller.selectedhighestqualificationController,
+              items: const [
+                'Employed',
+                'Businessman',
+                'Retired',
+                'Homemaker',
+                'Passed away'
+              ],
+              itemToString: (val) => val,
+            ),
+            const SizedBox(height: 16),
+            CustomTextField(
+              label: "Mother's Name *",
+              controller: controller.motherNameController,
+            ),
+            const SizedBox(height: 16),
+            CustomDropdown<String>(
+              label: 'Mothers Occupation',
+              selectedValue: controller.selectedhighestqualificationController,
+              items: const [
+                'Employed',
+                'Businessman',
+                'Retired',
+                'Homemaker',
+                'Passed away'
+              ],
+              itemToString: (val) => val,
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: CustomTextField(
+                    label: 'No. of Brothers',
+                    controller: controller.noOfBrothersController,
+                    keyboardType: TextInputType.number,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Status',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.grey[700],
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Obx(() => Row(
+                            children: [
+                              Radio<String>(
+                                value: 'Married',
+                                groupValue:
+                                    controller.brothersMaritalStatus.value,
+                                onChanged: (value) {
+                                  controller.brothersMaritalStatus.value =
+                                      value!;
+                                },
+                                activeColor: const Color(0xFF4CAF50),
+                              ),
+                              const Text('Married'),
+                              Radio<String>(
+                                value: 'Unmarried',
+                                groupValue:
+                                    controller.brothersMaritalStatus.value,
+                                onChanged: (value) {
+                                  controller.brothersMaritalStatus.value =
+                                      value!;
+                                },
+                                activeColor: const Color(0xFF4CAF50),
+                              ),
+                              const Text('Unmarried'),
+                            ],
+                          )),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: CustomTextField(
+                    label: 'No. of Sisters',
+                    controller: controller.noOfSistersController,
+                    keyboardType: TextInputType.number,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Status',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.grey[700],
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Obx(() => Row(
+                            children: [
+                              Radio<String>(
+                                value: 'Married',
+                                groupValue:
+                                    controller.sistersMaritalStatus.value,
+                                onChanged: (value) {
+                                  controller.sistersMaritalStatus.value =
+                                      value!;
+                                },
+                                activeColor: const Color(0xFF4CAF50),
+                              ),
+                              const Text('Married'),
+                              Radio<String>(
+                                value: 'Unmarried',
+                                groupValue:
+                                    controller.sistersMaritalStatus.value,
+                                onChanged: (value) {
+                                  controller.sistersMaritalStatus.value =
+                                      value!;
+                                },
+                                activeColor: const Color(0xFF4CAF50),
+                              ),
+                              const Text('Unmarried'),
+                            ],
+                          )),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            CustomDropdown<String>(
+              label: 'Family Type *',
+              selectedValue: controller.selectedfamilytypeController,
+              items: const ['Joint', 'Nuclear'],
+              itemToString: (val) => val,
+            ),
+            const SizedBox(height: 16),
+            CustomDropdown<String>(
+              label: 'Family Values *',
+              selectedValue: controller.selectedfamilyvaluesController,
+              items: const ['Traditional', 'Moderate', 'Liberal'],
+              itemToString: (val) => val,
+            ),
+            const SizedBox(height: 16),
+            CustomTextField(
+              label: 'Family Income (Optional)',
+              controller: controller.familyIncomeController,
+              prefix: '₹',
+              keyboardType: TextInputType.number,
+            ),
+            const SizedBox(height: 32),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Get.back(),
+                    child: const Text('BACK'),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () {
+                      if (controller.validateFamilyDetails()) {
+                        Get.to(() => LifestyleScreen());
+                      } else {
+                        Get.snackbar(
+                          'Validation Error',
+                          'Please fill all required fields',
+                          snackPosition: SnackPosition.BOTTOM,
+                          backgroundColor: Colors.red,
+                          colorText: Colors.white,
+                        );
+                      }
+                    },
+                    child: const Text('NEXT'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
