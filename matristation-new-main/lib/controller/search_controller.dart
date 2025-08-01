@@ -69,9 +69,8 @@ class CustomSearchController extends GetxController {
       searchSuggestions.value = allSuggestions.take(8).toList();
     } else {
       searchSuggestions.value = allSuggestions
-          .where((suggestion) => suggestion
-              .toLowerCase()
-              .contains(searchQuery.value.toLowerCase()))
+          .where((suggestion) =>
+          suggestion.toLowerCase().contains(searchQuery.value.toLowerCase()))
           .take(8)
           .toList();
     }
@@ -98,11 +97,11 @@ class CustomSearchController extends GetxController {
       // Filter profiles based on search query
       List<MatchProfile> filteredProfiles = matchController.profiles
           .where((profile) =>
-              profile.name.toLowerCase().contains(query.toLowerCase()) ||
-              profile.address.toLowerCase().contains(query.toLowerCase()) ||
-              profile.education.toLowerCase().contains(query.toLowerCase()) ||
-              profile.caste.toLowerCase().contains(query.toLowerCase()) ||
-              profile.religion.toLowerCase().contains(query.toLowerCase()))
+      profile.name.toLowerCase().contains(query.toLowerCase()) ||
+          profile.address.toLowerCase().contains(query.toLowerCase()) ||
+          profile.education.toLowerCase().contains(query.toLowerCase()) ||
+          profile.caste.toLowerCase().contains(query.toLowerCase()) ||
+          profile.religion.toLowerCase().contains(query.toLowerCase()))
           .toList();
 
       searchResults.value = filteredProfiles;
